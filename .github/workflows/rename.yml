@@ -1,0 +1,17 @@
+name: rename
+on: push
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f yan-yun-shi-liu-sheng.html ]; then
+            git mv -f yan-yun-shi-liu-sheng.html index.html
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git commit -m "Rename to index.html"
+            git push
+          fi
